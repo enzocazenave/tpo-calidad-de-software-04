@@ -1,0 +1,10 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {
+    "builder": "NIXPACKS",
+    "buildCommand": "npm install --include=dev && npm run test:coverage"
+  },
+  "deploy": {
+    "startCommand": "npx prisma migrate deploy && node prisma/seed.js && node src/index.js"
+  }
+}

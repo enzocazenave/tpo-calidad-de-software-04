@@ -1,0 +1,15 @@
+{
+  "name": "docturnos",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n server,client -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "seed": "npm --prefix server run seed",
+    "test": "npm --prefix server test",
+    "test:coverage": "npm --prefix server run test:coverage"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
