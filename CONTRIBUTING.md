@@ -1,40 +1,39 @@
-# Guía de Contribución — DocTurnos
+# Guía de contribución
 
-Convención de administración de la configuración del proyecto. Documenta cómo se
-versiona, ramifica y etiqueta el código, alineado con el pipeline de CI (GitHub Actions).
+Cómo trabajamos con el repo de DocTurnos: ramas, versiones y commits. La idea es que
+todos sigamos la misma convención y que el CI (GitHub Actions) pueda validar cada cambio.
 
-## Estrategia de ramas (GitFlow simplificado)
+## Ramas
 
-| Rama | Propósito |
-|---|---|
-| `main` | Rama estable, siempre desplegable. Refleja el código en producción. |
-| `develop` | Rama de integración donde convergen las funcionalidades antes de un release. |
-| `feature/*` | Una rama por requerimiento o tarea (ej. `feature/rf03-cancelacion-turnos`). Nace de `develop` y se reintegra por Pull Request. |
-| `hotfix/*` | Correcciones urgentes sobre producción; nace de `main` y se reintegra a `main` y `develop`. |
+Usamos un esquema tipo GitFlow pero recortado:
 
-### Flujo de trabajo
+- `main`: lo que está estable y se puede desplegar. Es lo que va a producción.
+- `develop`: donde juntamos las funcionalidades antes de armar un release.
+- `feature/*`: una rama por tarea o requerimiento, por ejemplo `feature/rf03-cancelacion-turnos`. Sale de `develop` y vuelve por Pull Request.
+- `hotfix/*`: para arreglos urgentes en producción. Sale de `main` y se reintegra a `main` y a `develop`.
 
-1. Crear la rama de trabajo desde `develop`: `git checkout -b feature/mi-tarea develop`.
-2. Commitear con mensajes descriptivos.
-3. Abrir un Pull Request hacia `develop`.
-4. El merge requiere **revisor obligatorio** y que el pipeline de CI finalice en verde
-   (*política de fusión bloqueante*).
-5. Para un release, `develop` se integra a `main` y se etiqueta.
+Flujo normal de trabajo:
 
-## Versionado semántico (SemVer)
+1. `git checkout -b feature/mi-tarea develop`
+2. Trabajar y commitear con mensajes que se entiendan.
+3. Abrir el PR contra `develop`.
+4. El merge necesita que alguien revise y que el CI pase en verde.
+5. Cuando hay un release, `develop` se mergea a `main` y se le pone un tag.
 
-Formato `MAJOR.MINOR.PATCH`. Cada release estable de `main` se marca con un tag anotado:
+## Versiones
 
-- `MAJOR` — cambios incompatibles en la API.
-- `MINOR` — nueva funcionalidad retrocompatible.
-- `PATCH` — corrección de bugs sin cambios de comportamiento.
+Versionado semántico (`MAJOR.MINOR.PATCH`). Cada release estable de `main` lleva su tag:
+
+- `MAJOR`: rompe compatibilidad de la API.
+- `MINOR`: suma funcionalidad sin romper lo anterior.
+- `PATCH`: arregla bugs sin cambiar comportamiento.
 
 ```bash
 git tag -a v1.0.0 -m "Release inicial"
 ```
 
-## Higiene de configuración
+## Algunas reglas del repo
 
-- Se versionan los lockfiles (`package-lock.json`) para builds reproducibles.
-- `.gitignore` excluye `node_modules`, `.env`, la base SQLite local y el cliente generado de Prisma.
-- Las variables sensibles se documentan en `server/.env.example` (sin credenciales reales).
+- Los `package-lock.json` van versionados así los builds son reproducibles.
+- El `.gitignore` deja afuera `node_modules`, los `.env`, la base SQLite local y el cliente generado de Prisma.
+- Las variables de entorno se documentan en `server/.env.example`, sin credenciales reales.
